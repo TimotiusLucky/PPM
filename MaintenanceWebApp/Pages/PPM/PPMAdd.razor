@@ -265,51 +265,8 @@
         NavigationManager.NavigateTo("./PPMList?status=CreateSuccess");
     }
 
+	//Fungsi mengirim Email Notifikasi
     private async Task SendPpmNotificationAsync(PPMTask task)
-    {
-        User? targetPetugas = null;
-
-        // Tentukan penerima email berdasarkan seksi pemohon.
-        if (task.PPMSection == "Operation" || task.PPMSection == "HSE")
-        {
-            // Cari Manager di seksi yang sama.
-            var managerUsers = await CRUDService.ReadAllAsync<User>(u => u.Role == "Manager" && u.Section == task.PPMSection);
-            targetPetugas = managerUsers.FirstOrDefault();
-        }
-        else
-        {
-            // Cari Terminal Manager untuk seksi lainnya.
-            var tmUsers = await CRUDService.ReadAllAsync<User>(u => u.Role == "Terminal Manager");
-            targetPetugas = tmUsers.FirstOrDefault();
-        }
-
-        // Tampilkan alert jika target petugas ditemukan.
-        if (targetPetugas != null)
-        {
-            string subject = $"[PERSETUJUAN DIPERLUKAN] PPM Baru: {task.PPMID}";
-            string pesanAksi = "Laporan PPM baru telah dibuat dan membutuhkan persetujuan Anda. Mohon untuk segera ditindaklanjuti.";
-
-            string body = $@"
-{pesanAksi}
-    ID PPM: {task.PPMID}
-    Kategori Pekerjaan: {task.JobCategory}
-    Deskripsi Pekerjaan: {task.JobDescription}";
-
-            // --- PERUBAHAN QA/QC ---
-            // var emailTemplate = $"<p>Salam,</p>{body.Replace("\n", "<br/>")}";
-            // await _mailer.SendEmailAsync(targetPetugas.Email, subject, emailTemplate);
-            await NotificationService.AlertMessage(
-                $"--- QA EMAIL (PETUGAS BARU) ---\n" +
-                $"Penerima: {targetPetugas.Email}\n" +
-                $"Subjek: {subject}\n" +
-                $"Isi: {body}"
-            );
-        }
-    }
-
-    /*
-     * FUNGSI PENGIRIMAN EMAIL VERSI (PRODUKSI)
-        private async Task SendPpmNotificationAsync(PPMTask task)
     {
         User? targetPetugas = null;
 
@@ -344,8 +301,8 @@
 
             var emailTemplate = $"<p>Salam,</p>{body}";
             await _mailer.SendEmailAsync(targetPetugas.Email, subject, emailTemplate);
-            }
-        }*/
+        }
+    }
 
     private Task HandleInvalidSubmitAsync()
     {

@@ -88,7 +88,14 @@ else
                             @* Bagian Foto Valve *@
                             <div class="col-md-4 d-flex justify-content-center">
                                 <div class="border rounded-lg overflow-hidden" style="max-width: 250px; height: auto;">
-                                    <img class="img-fluid" src="@CreateFilePath(valve.Image)" alt="Foto Valve" />
+                                    @if (!string.IsNullOrEmpty(valve.Image))
+                                    {
+                                        <img class="img-fluid" src="@CreateFilePath(valve.Image)" alt="Foto Valve" />
+                                    }
+                                    else
+                                    {
+                                        <img class="img-fluid" src="noimg.png" alt="No Picture">
+                                    }
                                 </div>
                             </div>
 
@@ -200,23 +207,47 @@ else
                     @if (selectedHistory != null)
                     {
                         <div class="row g-3">
-                            <div class="col-md-6"><p class="form-label"><b>Tanggal Maintenance</b></p><p class="form-control-plaintext">@selectedHistory.MaintenanceDate.ToString("dd-MM-yyyy")</p></div>
-                            <div class="col-md-6"><p class="form-label"><b>Kategori</b></p><p class="form-control-plaintext">@selectedHistory.MaintenanceCategory</p></div>
-                            <div class="col-md-6"><p class="form-label"><b>Teknisi</b></p><p class="form-control-plaintext">@selectedHistory.Technician</p></div>
+                            <div class="col-md-6">
+                                <p class="form-label"><b>Tanggal Maintenance</b></p>
+                                <p class="form-control-plaintext">@selectedHistory.MaintenanceDate.ToString("dd-MM-yyyy")</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="form-label"><b>Kategori</b></p>
+                                <p class="form-control-plaintext">@selectedHistory.MaintenanceCategory</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="form-label"><b>Teknisi</b></p>
+                                <p class="form-control-plaintext">@selectedHistory.Technician</p>
+                            </div>
                             <div class="col-md-6">
                                 @if (!string.IsNullOrWhiteSpace(@selectedHistory.PPMId))
                                 {
                                     <p class="form-label"><b>PPM ID</b></p>
-
                                     <p class="form-control-plaintext">@selectedHistory.PPMId</p>
                                 }
                             </div>
-                            <div class="col-md-6"><p class="form-label"><b>Deskripsi</b></p><p class="form-control-plaintext">@selectedHistory.Description</p></div>
-                            <div class="col-md-6"><p class="form-label"><b>Foto</b></p><img style="max-height: 150px;" src="@CreateFilePath(selectedHistory.Photo)" class="img-fluid" alt="Foto Maintenance"></div>
+                            <div class="col-md-6">
+                                <p class="form-label"><b>Deskripsi</b></p>
+                                <p class="form-control-plaintext">@selectedHistory.Description</p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <p class="form-label"><b>Foto</b></p>
+                                @if (!string.IsNullOrEmpty(selectedHistory.Photo))
+                                {
+                                    <img style="max-height: 150px;" src="@CreateFilePath(selectedHistory.Photo)" class="img-fluid" alt="Foto Maintenance">
+                                }
+                                else
+                                {
+                                    <img style="max-height: 150px;" class="img-fluid" src="noimg.png" alt="No Picture">
+                                }
+                            </div>
                         </div>
                     }
                 </div>
-                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
             </div>
         </div>
     </div>
@@ -225,7 +256,10 @@ else
     <div class="modal fade" id="addHistoryModal" tabindex="-1" role="dialog" aria-labelledby="addHistoryModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <div class="modal-header"><h5 class="modal-title" id="addHistoryModalLabel">Tambah Riwayat Maintenance</h5><button type="button" @onclick="DeleteHistoryPhoto" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addHistoryModalLabel">Tambah Riwayat Maintenance</h5>
+                    <button type="button" @onclick="DeleteHistoryPhoto" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
                 <div class="modal-body">
                     <EditForm Model="newMaintenanceHistory" OnValidSubmit="HandleValidSubmitHistoryAsync" OnInvalidSubmit="HandleInvalidSubmitHistoryAsync">
                         <DataAnnotationsValidator />
@@ -306,9 +340,17 @@ else
     <div class="modal fade" id="deleteHistoryModal" tabindex="-1" aria-labelledby="deleteHistoryModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header"><h5 class="modal-title" id="deleteHistoryModalLabel">Hapus Riwayat?</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                <div class="modal-body">Apakah Anda yakin ingin menghapus riwayat ini?</div>
-                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger" data-bs-dismiss="modal" @onclick="DeleteHistoryAsync">Hapus</button></div>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteHistoryModalLabel">Hapus Riwayat Maintenance?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Apakah Anda yakin ingin menghapus riwayat maintenance yang dipilih?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" @onclick="@(() => DeleteHistoryAsync())">Hapus</button>
+                </div>
             </div>
         </div>
     </div>

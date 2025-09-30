@@ -370,15 +370,7 @@ else
                 string subjectToRequestor = $"Update Laporan PPM ({task.PPMID})";
                 string bodyToRequestor = $"Laporan PPM Anda telah {jenisAksi} oleh {currentUser.FullName} dan akan {tambahanKeterangan}.";
 
-                //Hapus Jika sudah ingin produksi
-                await NotificationService.AlertMessage(
-                    $"--- QA EMAIL (REQUESTOR) ---\n" +
-                    $"Penerima: {requestor.Email}\n" +
-                    $"Subjek: {subjectToRequestor}\n" +
-                    $"Isi: {bodyToRequestor}"
-                );
-
-                //await _mailer.SendEmailAsync(requestor.Email, subjectToRequestor, bodyToRequestor);
+                await _mailer.SendEmailAsync(requestor.Email, subjectToRequestor, bodyToRequestor);
             }
 
             // Tentukan petugas berikutnya dalam alur kerja.
@@ -424,15 +416,7 @@ else
                 </ul>
                 <p>Mohon untuk segera ditindaklanjuti. Terima kasih.</p>";
 
-                //Hapus Jika sudah ingin produksi
-                await NotificationService.AlertMessage(
-                    $"--- QA EMAIL (PETUGAS) ---\n" +
-                    $"Penerima: {nextPetugas.Email}\n" +
-                    $"Subjek: {subjectForPetugas}\n" +
-                    $"Isi: {bodyForPetugas}"
-                );
-
-                //await _mailer.SendEmailAsync(nextPetugas.Email, subjectForPetugas, bodyForPetugas);
+                await _mailer.SendEmailAsync(nextPetugas.Email, subjectForPetugas, bodyForPetugas);
             }
         }
         // Logika notifikasi untuk aksi "Reject".
@@ -465,27 +449,11 @@ else
                 var mtUsers = await CRUDService.ReadAllAsync<User>(u => u.FullName == task.MaintenancePIC);
                 var mtPIC = mtUsers.FirstOrDefault();
 
-                //Hapus Jika sudah ingin produksi
-                await NotificationService.AlertMessage(
-                    $"--- QA EMAIL (PIC Maintenance) ---\n" +
-                    $"Penerima: {mtPIC.Email}\n" +
-                    $"Subjek: {subjectReject}\n" +
-                    $"Isi: {bodyReject}"
-                );
-
-                //await _mailer.SendEmailAsync(mtPIC.Email, subjectReject, bodyReject);
+                await _mailer.SendEmailAsync(mtPIC.Email, subjectReject, bodyReject);
             }
             else
             {
-                //Hapus Jika sudah ingin produksi
-                await NotificationService.AlertMessage(
-                    $"--- QA EMAIL (REQUESTOR) ---\n" +
-                    $"Penerima: {requestor.Email}\n" +
-                    $"Subjek: {subjectReject}\n" +
-                    $"Isi: {bodyReject}"
-                );
-
-                //await _mailer.SendEmailAsync(requestor.Email, subjectReject, bodyReject);
+                await _mailer.SendEmailAsync(requestor.Email, subjectReject, bodyReject);
             }
         }
     }

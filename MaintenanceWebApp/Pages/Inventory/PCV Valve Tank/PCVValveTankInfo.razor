@@ -88,7 +88,14 @@ else
                             @* Bagian Foto PCV Valve Tank *@
                             <div class="col-md-4 d-flex justify-content-center">
                                 <div class="border rounded-lg overflow-hidden" style="max-width: 250px; height: auto;">
-                                    <img class="img-fluid" src="@CreateFilePath(pcvValveTank.Image)" alt="Foto PCV Valve Tank" />
+                                    @if (!string.IsNullOrEmpty(pcvValveTank.Image))
+                                    {
+                                        <img class="img-fluid" src="@CreateFilePath(pcvValveTank.Image)" alt="Foto PCV Valve Tank" />
+                                    }
+                                    else
+                                    {
+                                        <img class="img-fluid" src="noimg.png" alt="No Picture">
+                                    }
                                 </div>
                             </div>
 
@@ -243,7 +250,14 @@ else
 
                             <div class="col-md-6">
                                 <p class="form-label"><b>Foto</b></p>
-                                <img style="max-height: 150px;" src="@CreateFilePath(selectedHistory.Photo)" class="img-fluid" alt="Foto Maintenance">
+                                @if (!string.IsNullOrEmpty(selectedHistory.Photo))
+                                {
+                                    <img style="max-height: 150px;" src="@CreateFilePath(selectedHistory.Photo)" class="img-fluid" alt="Foto Maintenance">
+                                }
+                                else
+                                {
+                                    <img style="max-height: 150px;" class="img-fluid" src="noimg.png" alt="No Picture">
+                                }
                             </div>
                         </div>
                     }
